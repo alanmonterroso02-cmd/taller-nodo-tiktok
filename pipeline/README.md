@@ -79,11 +79,13 @@ Secretos necesarios:
 | `TIKTOK_ACCESS_TOKEN` | Publicar y leer métricas. |
 | `TIKTOK_REFRESH_TOKEN` | Renovar el token solo. |
 | `TIKTOK_OPEN_ID` | Cuenta de TikTok. |
+| `OPENCODE_AUTH` | (Opcional) Export de `opencode auth export` para autenticar el modelo en CI. |
 
 Variable opcional del repo: `OPENCODE_MODEL` (por ejemplo
 `deepseek/deepseek-chat`). Si no la pones, OpenCode usa el modelo por defecto
 del runner, que debe estar autenticado. Para CI conviene definir un proveedor
-con clave propia.
+con clave propia. Si usas `OPENCODE_AUTH`, el modelo queda autenticado aunque
+no haya variable de entorno de proveedor.
 
 El workflow guarda `out/*.mp4` como artifact y hace commit de `data/` para que
 la memoria de temas y el log sobrevivan entre corridas.
@@ -142,6 +144,7 @@ Si quieres publicar al instante, usa `mode=direct`. Para revisar antes, usa
 - [ ] `ELEVENLABS_API_KEY` tiene créditos suficientes (≈300–500 por video de 30 s).
 - [ ] Los secretos de TikTok están configurados (o aceptas el modo simulado).
 - [ ] `OPENCODE_MODEL` apunta a un modelo que el runner pueda usar, o el modelo por defecto tiene credenciales.
+- [ ] (Opcional) `OPENCODE_AUTH` exportado de `opencode auth export` está en Secrets para autenticar el modelo en CI.
 - [ ] Corriste una vez a mano y revisaste `out/<fecha>.mp4` y `data/log.md`.
 
 ## Verificación

@@ -61,6 +61,17 @@ jobs:
       - name: Instalar OpenCode 2
         run: curl -fsSL https://opencode.ai/v2/install | bash
 
+      - name: Credenciales de OpenCode (opcional)
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          export PATH="$HOME/.opencode/bin:$PATH"
+          if [ -n "$OPENCODE_AUTH" ]; then
+            printf '%s' "$OPENCODE_AUTH" | opencode auth import --standalone
+          else
+            echo "Sin OPENCODE_AUTH: se usará el modelo por defecto sin credenciales."
+          fi
+
       - name: Preparar prompt del día
         id: fecha
         run: |
