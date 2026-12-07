@@ -1,0 +1,48 @@
+{
+  "marca": "Taller Nodo",
+  "zonaHoraria": "America/Guatemala",
+  "desfaseUtc": "-06:00",
+  "horaPublicacion": "18:30",
+  "duracion": {
+    "minSegundos": 22,
+    "maxSegundos": 45
+  },
+  "voz": {
+    "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+    "modelo": "eleven_multilingual_v2",
+    "velocidad": 1.05,
+    "fallback": "none",
+    "edgeVoice": "es-GT-AndresNeural",
+    "edgeRate": "+8%"
+  },
+  "publicacion": {
+    "modo": "schedule",
+    "privacidad": "PUBLIC_TO_EVERYONE",
+    "hashtagsBase": ["#TallerNodo", "#ESP32", "#Electronica"]
+  },
+  "temas": {
+    "nicho": [
+      "electrónica básica",
+      "ESP32",
+      "Arduino",
+      "sensores",
+      "protoboard",
+      "proyectos DIY",
+      "errores de principiante"
+    ],
+    "evitar": ["política", "religión", "diagnósticos médicos"],
+    "noRepetirUltimos": 7
+  },
+  "estilo": {
+    "escenas": ["gancho", "giro", "explicacion", "cierre"],
+    "gancho": "Bienvenido a Taller Nodo",
+    "cierre": "Sígueme y no te pierdas el próximo video",
+    "textoMinimoPx": 90,
+    "paleta": {
+      "fondo": "#0f172a",
+      "verde": "#22c55e",
+      "cian": "#06b6d4",
+      "amarillo": "#facc15"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+export const SFX: { file: string; frame: number; volume: number }[]

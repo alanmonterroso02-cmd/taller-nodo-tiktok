@@ -1,0 +1,1 @@
+Ahora, tres punto tres voltios contra cinco voltios. Tu ESP32 trabaja a tres punto tres voltios. Sus pines dan tres punto tres, y esperan como máximo tres punto tres. Si les metes cinco voltios, puedes dañar el chip. Otras placas, como el Arduino Uno, trabajan a cinco. Así que antes de conectar algo, revisa a qué voltaje trabaja.

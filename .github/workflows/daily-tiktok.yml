@@ -1,0 +1,112 @@
+name: TikTok diario
+
+# 17:00 en Guatemala (UTC-6) = 23:00 UTC. El video se programa para las 18:30.
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-daily
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: America/Guatemala
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_OPEN_ID: ${{ secrets.TIKTOK_OPEN_ID }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Python y Edge TTS (respaldo)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar Edge TTS
+        run: python -m pip install edge-tts
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Dependencias de Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 || true
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2 || true
+
+      - name: Chrome de Remotion
+        run: npx remotion browser ensure
+
+      - name: Instalar OpenCode 2
+        run: curl -fsSL https://opencode.ai/v2/install | bash
+
+      - name: Preparar prompt del día
+        id: fecha
+        run: |
+          FECHA=$(date +%F)
+          echo "fecha=$FECHA" >> "$GITHUB_OUTPUT"
+          echo "runDir=data/runs/$FECHA" >> "$GITHUB_OUTPUT"
+          mkdir -p "data/runs/$FECHA"
+          sed -e "s|{{FECHA}}|$FECHA|g" \
+              -e "s|{{RUN_DIR}}|data/runs/$FECHA|g" \
+              pipeline/prompt.md > "$RUNNER_TEMP/prompt.md"
+          echo "--- prompt ---"
+          cat "$RUNNER_TEMP/prompt.md"
+
+      - name: Generar, renderizar y programar
+        env:
+          # Modelo opcional, por ejemplo: deepseek/deepseek-chat
+          OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
+        run: |
+          export PATH="$HOME/.opencode/bin:$PATH"
+          ARGS=(run --standalone --agent tiktok-daily --auto)
+          if [ -n "$OPENCODE_MODEL" ]; then
+            ARGS+=(--model "$OPENCODE_MODEL")
+          fi
+          opencode "${ARGS[@]}" "$(cat "$RUNNER_TEMP/prompt.md")"
+
+      - name: Subir video y artefactos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-${{ steps.fecha.outputs.fecha }}
+          if-no-files-found: warn
+          path: |
+            out/*.mp4
+            data/runs/**
+            data/log.md
+            data/metrics.json
+            data/state.json
+            data/publish-queue.json
+
+      - name: Guardar memoria en el repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/log.md data/state.json data/metrics.json data/publish-queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tiktok): log $(date +%F)"
+            git push
+          fi

@@ -1,0 +1,1 @@
+Sigue la resistencia. Es una pieza que limita la corriente, como una tubería más angosta. Un LED no se controla solo: si lo conectas directo, pasa demasiada corriente y se quema. Por eso siempre va con una resistencia, por ejemplo de doscientos veinte ohmios. Y recuerda: el LED tiene sentido. La pata larga va hacia el positivo, y la corta hacia GND.

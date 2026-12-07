@@ -1,0 +1,1 @@
+Por último, la protoboard. Es la tabla con agujeros donde armas circuitos sin soldar. Por dentro, los cinco agujeros de cada columna están conectados entre sí. Las líneas largas de los lados son los rieles, normalmente uno para positivo y otro para GND. Y la ranura del centro separa las dos mitades. Antes de encender, revisa en qué columna enchufaste cada pata.

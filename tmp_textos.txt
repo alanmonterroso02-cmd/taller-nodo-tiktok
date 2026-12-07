@@ -1,0 +1,110 @@
+export const TEXTOS = {
+  bienvenida: {
+    linea1: "BIENVENIDO A",
+    linea2: "TALLER NODO",
+  },
+  gancho: {
+    soy: "SOY",
+    nombre: "CLAUDYAN",
+    titulo1: "ELECTRÓNICA BÁSICA",
+    titulo2: "PARA TU ESP32",
+    pregunta1: "¿POR QUÉ SE QUEMA UN LED?",
+    pregunta2: "¿QUÉ SON 3.3 V?",
+    quemado: "SE QUEMÓ",
+  },
+  voltaje: {
+    titulo: "VOLTAJE = PRESIÓN",
+    agua: "AGUA",
+    electricidad: "ELECTRICIDAD",
+    tanque: "TANQUE ALTO",
+    presion: "MÁS ALTURA, MÁS PRESIÓN",
+    unidad: "SE MIDE EN VOLTIOS (V)",
+    alto: "MÁS VOLTAJE",
+    bajo: "MENOS VOLTAJE",
+    fuerza: "FUERZA QUE EMPUJA",
+  },
+  corriente: {
+    titulo: "CORRIENTE = FLUJO",
+    agua: "AGUA",
+    electricidad: "ELECTRICIDAD",
+    unidad: "SE MIDE EN AMPERIOS (A)",
+    caudal: "CAUDAL",
+    estados: [
+      { titulo: "MUY POCA", detalle: "NO ENCIENDE NADA" },
+      { titulo: "JUSTA", detalle: "FUNCIONA" },
+      { titulo: "DEMASIADA", detalle: "SE QUEMA" },
+    ],
+  },
+  camino: {
+    titulo1: "EL CIRCUITO ES UN",
+    titulo2: "CAMINO COMPLETO",
+    positivo: "POSITIVO",
+    gnd: "GND = EL CAMINO DE REGRESO",
+    cortado: "CAMINO CORTADO",
+    nota: "TODOS LOS GND, CONECTADOS ENTRE SÍ",
+    electron: "ELECTRONES",
+  },
+  voltajes: {
+    titulo: "3.3 V CONTRA 5 V",
+    esp32: "ESP32 · 3.3 V",
+    arduino: "ARDUINO UNO · 5 V",
+    ok: "3.3 V OK",
+    gpio: "PIN GPIO",
+    peligro1: "5 V EN UN PIN DEL ESP32",
+    peligro2: "= PUEDES DAÑARLO",
+    recordatorio: "REVISA EL VOLTAJE ANTES DE CONECTAR",
+  },
+  resistencia: {
+    titulo: "RESISTENCIA = TUBERÍA ANGOSTA",
+    agua: "AGUA",
+    electricidad: "ELECTRICIDAD",
+    unidad: "LIMITA LA CORRIENTE · SE MIDE EN OHMIOS (Ω)",
+    sin: "LED SIN RESISTENCIA",
+    con: "LED CON RESISTENCIA DE 220 Ω",
+    quema: "SE QUEMA",
+    bien: "BRILLA BIEN",
+    larga: "PATA LARGA → POSITIVO",
+    corta: "PATA CORTA → GND",
+  },
+  protoboard: {
+    titulo: "LA PROTOBOARD",
+    conectados: "CONECTADOS ENTRE SÍ",
+    positivo: "POSITIVO",
+    gnd: "GND",
+    ranura: "SEPARA LAS DOS MITADES",
+    revisa: "REVISA EN QUÉ COLUMNA ENCHUFAS CADA PATA",
+    gpio: "GPIO",
+    resistencia: "220 Ω",
+    led: "LED",
+  },
+  cierre: {
+    tarjetas: [
+      "VOLTAJE = PRESIÓN",
+      "CORRIENTE = FLUJO",
+      "GND = REGRESO",
+      "ESP32 = 3.3 V",
+      "LED + RESISTENCIA SIEMPRE",
+    ],
+    curso1: "CURSO ESP32 BÁSICO",
+    curso2: "CON PLATFORMIO",
+    curso3: "7 AL 10 DE DICIEMBRE",
+    curso4: "8 A 10 PM · Q100",
+    inscripciones: "INSCRIPCIONES HASTA EL 4 DE DICIEMBRE",
+    whatsapp: "WHATSAPP 48975506",
+    seguir: "SÍGUEME Y NO TE",
+    seguir2: "PIERDAS EL PRÓXIMO VIDEO",
+    boton: "SEGUIR",
+    botonActivo: "SIGUIENDO ✓",
+  },
+} as const;
+
+/* ---------------------------------------------------------- */
+/*  TIEMPOS DE PALABRA (alignment real)                       */
+/* ---------------------------------------------------------- */
+
+export type WordTiming = {
+  text: string;
+  start: number;
+  end: number;
+};
+

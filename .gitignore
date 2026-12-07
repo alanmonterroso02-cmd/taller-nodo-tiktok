@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Pipeline diario: material pesado y credenciales.
+public/daily/*
+!public/daily/.gitkeep
+data/runs/*
+!data/runs/.gitkeep
+data/logs/
+.tiktok-tokens.json
+

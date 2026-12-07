@@ -1,0 +1,51 @@
+{
+  "fuente": "seed",
+  "actualizadoEn": null,
+  "nota": "Datos de ejemplo para arrancar el bucle. Reemplázalos con scripts/fetch-metrics.mjs o editando este archivo. Si fuente=seed, el agente no debe tratarlos como resultados reales.",
+  "videos": [
+    {
+      "id": "seed-001",
+      "titulo": "Por qué tu LED se quema sin resistencia",
+      "publicadoEn": "2026-11-28T18:30:00.000Z",
+      "vistas": 18400,
+      "likes": 1620,
+      "comentarios": 96,
+      "compartidos": 240,
+      "temas": ["resistencia", "LED", "errores comunes"],
+      "formato": "gancho-problema"
+    },
+    {
+      "id": "seed-002",
+      "titulo": "3.3V vs 5V: cómo no matar tu ESP32",
+      "publicadoEn": "2026-11-29T18:30:00.000Z",
+      "vistas": 12900,
+      "likes": 980,
+      "comentarios": 71,
+      "compartidos": 168,
+      "temas": ["voltaje", "ESP32", "errores comunes"],
+      "formato": "comparación"
+    },
+    {
+      "id": "seed-003",
+      "titulo": "Qué es GND y por qué todo termina ahí",
+      "publicadoEn": "2026-12-01T18:30:00.000Z",
+      "vistas": 7600,
+      "likes": 540,
+      "comentarios": 33,
+      "compartidos": 61,
+      "temas": ["GND", "corriente", "básicos"],
+      "formato": "explicación"
+    },
+    {
+      "id": "seed-004",
+      "titulo": "Protoboard en 30 segundos",
+      "publicadoEn": "2026-12-03T18:30:00.000Z",
+      "vistas": 21100,
+      "likes": 2140,
+      "comentarios": 122,
+      "compartidos": 390,
+      "temas": ["protoboard", "básicos", "DIY"],
+      "formato": "tutorial rápido"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+cierre: {
+    tarjetas: [
+      "VOLTAJE = PRESIÓN",
+      "CORRIENTE = FLUJO",
+      "GND = REGRESO",
+      "ESP32 = 3.3 V",
+      "LED + RESISTENCIA SIEMPRE",
+    ],
+    curso1: "CURSO ESP32 BÁSICO",
+    curso2: "CON PLATFORMIO",
+    curso3: "7 AL 10 DE DICIEMBRE",
+    curso4: "8 A 10 PM · Q100",
+    inscripciones: "INSCRIPCIONES HASTA EL 4 DE DICIEMBRE",
+    whatsapp: "WHATSAPP 48975506",
+    seguir: "SÍGUEME Y NO TE",
+    seguir2: "PIERDAS EL PRÓXIMO VIDEO",
+    boton: "SEGUIR",
+    botonActivo: "SIGUIENDO ✓",
+  },
+} as const;
+
+/* ---------------------------------------------------------- */
+/*  TIEMPOS DE PALABRA (alignment real)                       */
+/* ---------------------------------------------------------- */
+
+export type WordTiming = {
+  text: string;
+  start: number;
+  end: number;
+};

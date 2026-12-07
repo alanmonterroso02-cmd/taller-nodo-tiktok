@@ -1,0 +1,1 @@
+Para que algo funcione, la electricidad necesita un camino completo. Sale del positivo, pasa por el componente y regresa por GND, que es la tierra, el camino de regreso. Si el camino se corta, no pasa nada. Y por eso todos los GND de tu circuito deben estar conectados entre sí.

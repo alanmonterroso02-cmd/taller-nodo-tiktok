@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "tiktok": {
+        "type": "local",
+        "command": ["node", "mcp/tiktok/server.mjs"],
+        "cwd": ".",
+        "protocol": "legacy",
+        "timeout": {
+          "startup": 20000,
+          "execution": 600000
+        }
+      }
+    }
+  }
+}

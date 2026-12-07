@@ -1,0 +1,9 @@
+OHMIOS ( => OHMIOS (\u03a9)",\n    sin: "LED SIN RESISTENCIA",\n
+PATA LARGA => PATA LARGA \u2192 POSITIVO",\n    corta: "PATA CORT
+PATA CORTA => PATA CORTA \u2192 GND",\n  },\n  protoboard: {\n    t
+220  => 220 \u03a9",\n    quema: "SE QUEMA",\n    bien: "BRI
+RESISTENCIA DE => RESISTENCIA DE 220 \u03a9",\n    quema: "SE QUEMA",
+SEPARA => SEPARA LAS DOS MITADES",\n    revisa: "REVISA 
+DOS MITADES => DOS MITADES",\n    revisa: "REVISA EN QU\xc9 COLU
+3.3 V CONTRA => 3.3 V CONTRA 5 V",\n    esp32: "ESP32 \xb7 3.3 V"
+CURSO ESP32 => CURSO ESP32 B\xc1SICO",\n    curso2: "CON PLATFOR

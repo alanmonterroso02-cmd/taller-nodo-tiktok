@@ -1,0 +1,1 @@
+Bienvenido a Taller Nodo. Soy Claudyan, y hoy te explico la electrónica básica que necesitas antes de tocar tu ESP32. ¿Por qué se quema un LED? ¿Qué significan esos tres punto tres voltios? Vamos por partes.

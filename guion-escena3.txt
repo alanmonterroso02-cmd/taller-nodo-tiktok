@@ -1,0 +1,1 @@
+Ahora, la corriente. Es la cantidad de agua que realmente fluye por la tubería. Es la electricidad que circula, y se mide en amperios. Muy poca corriente no enciende nada. Y demasiada puede quemar un componente.

@@ -1,0 +1,15 @@
+Bienvenido a Taller Nodo. Soy Claudyan, y hoy te explico la electrónica básica que necesitas antes de tocar tu ESP32. ¿Por qué se quema un LED? ¿Qué significan esos tres punto tres voltios? Vamos por partes.
+
+Empecemos con el voltaje. Imagina un tanque de agua en un lugar alto. Entre más alto, más presión tiene el agua. El voltaje es esa presión: la fuerza que empuja la electricidad. Se mide en voltios.
+
+Ahora, la corriente. Es la cantidad de agua que realmente fluye por la tubería. Es la electricidad que circula, y se mide en amperios. Muy poca corriente no enciende nada. Y demasiada puede quemar un componente.
+
+Para que algo funcione, la electricidad necesita un camino completo. Sale del positivo, pasa por el componente y regresa por GND, que es la tierra, el camino de regreso. Si el camino se corta, no pasa nada. Y por eso todos los GND de tu circuito deben estar conectados entre sí.
+
+Ahora, tres punto tres voltios contra cinco voltios. Tu ESP32 trabaja a tres punto tres voltios. Sus pines dan tres punto tres, y esperan como máximo tres punto tres. Si les metes cinco voltios, puedes dañar el chip. Otras placas, como el Arduino Uno, trabajan a cinco. Así que antes de conectar algo, revisa a qué voltaje trabaja.
+
+Sigue la resistencia. Es una pieza que limita la corriente, como una tubería más angosta. Un LED no se controla solo: si lo conectas directo, pasa demasiada corriente y se quema. Por eso siempre va con una resistencia, por ejemplo de doscientos veinte ohmios. Y recuerda: el LED tiene sentido. La pata larga va hacia el positivo, y la corta hacia GND.
+
+Por último, la protoboard. Es la tabla con agujeros donde armas circuitos sin soldar. Por dentro, los cinco agujeros de cada columna están conectados entre sí. Las líneas largas de los lados son los rieles, normalmente uno para positivo y otro para GND. Y la ranura del centro separa las dos mitades. Antes de encender, revisa en qué columna enchufaste cada pata.
+
+Resumiendo: el voltaje es la presión, la corriente es el flujo, GND es el regreso, el ESP32 trabaja a tres punto tres voltios, y el LED siempre lleva resistencia. Si quieres aprender a armarlo en vivo, abrimos el curso de ESP32 básico del siete al diez de diciembre. Escríbenos por WhatsApp, las inscripciones cierran el cuatro de diciembre. Sígueme y no te pierdas el próximo video.
