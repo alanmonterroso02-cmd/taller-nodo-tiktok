@@ -195,7 +195,10 @@ export async function getUserInfo(root) {
   });
 }
 
-export async function publishVideo(root, { videoPath, title, privacyLevel }) {
+export async function publishVideo(
+  root,
+  { videoPath, title, privacyLevel, mode = "direct" },
+) {
   const tokens = await getAccessToken(root);
   if (!tokens.accessToken) {
     throw new Error("Sin TIKTOK_ACCESS_TOKEN. Configura la app o usa modo simulado.");
@@ -207,26 +210,38 @@ export async function publishVideo(root, { videoPath, title, privacyLevel }) {
     throw new Error("El video supera 64 MB; añade subida por chunks.");
   }
 
-  const init = await api("/post/publish/video/init/", {
-    method: "POST",
-    token: tokens.accessToken,
-    body: {
-      post_info: {
-        title: title.slice(0, 2200),
-        privacy_level: privacyLevel,
-        disable_comment: false,
-        disable_duet: false,
-        disable_stitch: false,
-        video_cover_timestamp_ms: 1000,
-      },
-      source_info: {
-        source: "FILE_UPLOAD",
-        video_size: size,
-        chunk_size: size,
-        total_chunk_count: 1,
-      },
+  const sourceInfo = {
+    source: "FILE_UPLOAD",
+    video_size: size,
+    chunk_size: size,
+    total_chunk_count: 1,
+  };
+
+  // draft: sube a la bandeja del creador (scope video.upload).
+  // direct: publica/programa en el perfil (scope video.publish).
+  const esBorrador = mode === "draft";
+  const init = await api(
+    esBorrador
+      ? "/post/publish/inbox/video/init/"
+      : "/post/publish/video/init/",
+    {
+      method: "POST",
+      token: tokens.accessToken,
+      body: esBorrador
+        ? { source_info: sourceInfo }
+        : {
+            post_info: {
+              title: title.slice(0, 2200),
+              privacy_level: privacyLevel,
+              disable_comment: false,
+              disable_duet: false,
+              disable_stitch: false,
+              video_cover_timestamp_ms: 1000,
+            },
+            source_info: sourceInfo,
+          },
     },
-  });
+  );
 
   const publishId = init?.data?.publish_id;
   const uploadUrl = init?.data?.upload_url;
@@ -249,7 +264,7 @@ export async function publishVideo(root, { videoPath, title, privacyLevel }) {
     throw new Error(`Falló la subida ${upload.status}: ${detail.slice(0, 400)}`);
   }
 
-  return { publishId, privacyLevel, size };
+  return { publishId, privacyLevel, size, mode: esBorrador ? "draft" : "direct" };
 }
 
 export async function fetchPublishStatus(root, publishId) {

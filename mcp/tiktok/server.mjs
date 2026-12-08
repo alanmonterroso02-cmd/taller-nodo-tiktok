@@ -195,8 +195,9 @@ async function publishRun({ runDir, mode = "schedule", scheduledAt, privacyLevel
       videoPath: manifest.video,
       title: texto,
       privacyLevel: item.privacyLevel,
+      mode: item.mode === "draft" ? "draft" : "direct",
     });
-    item.status = "publicado";
+    item.status = item.mode === "draft" ? "borrador" : "publicado";
     item.publishId = result.publishId;
     item.publicadoEn = nowIso();
     item.privacyLevel = result.privacyLevel;
