@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taller Nodo · Callback OAuth TikTok</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #06111f;
+        color: #e8f7ff;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        padding: 24px;
+      }
+      .card {
+        max-width: 720px;
+        width: 100%;
+        background: #0b1c30;
+        border: 1px solid #1f4a6b;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      h1 { font-size: 20px; margin: 0 0 8px; color: #7dffce; }
+      p { line-height: 1.5; color: #b8d4e8; }
+      code, textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        background: #04101c;
+        color: #ffe97d;
+        border: 1px solid #1f4a6b;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 14px;
+        word-break: break-all;
+      }
+      textarea { resize: vertical; min-height: 90px; margin-top: 10px; }
+      button {
+        margin-top: 14px;
+        background: #16d39a;
+        color: #04101c;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 18px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .muted { color: #6f93ad; font-size: 13px; }
+      .error { color: #ff8a8a; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Callback de TikTok</h1>
+      <p id="estado">Leyendo la respuesta de TikTok…</p>
+
+      <div id="ok" hidden>
+        <p>Copia el <strong>código</strong> y pégalo en la terminal cuando el script te lo pida:</p>
+        <textarea id="codigo" readonly></textarea>
+        <button id="copiar">Copiar código</button>
+        <p class="muted">
+          También puedes copiar la URL completa de esta página. El script acepta ambas.
+        </p>
+      </div>
+
+      <div id="mal" hidden>
+        <p class="error" id="mensaje"></p>
+        <p class="muted">Cierra esta pestaña y vuelve a ejecutar el script.</p>
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const code = params.get("code");
+      const state = params.get("state");
+      const error = params.get("error");
+      const desc = params.get("error_description");
+
+      if (error) {
+        document.getElementById("estado").hidden = true;
+        document.getElementById("mal").hidden = false;
+        document.getElementById("mensaje").textContent =
+          "TikTok devolvió un error: " + error + (desc ? " — " + desc : "");
+      } else if (code) {
+        document.getElementById("estado").hidden = true;
+        document.getElementById("ok").hidden = false;
+        const valor = code;
+        document.getElementById("codigo").value = valor;
+        document.getElementById("copiar").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(valor);
+            document.getElementById("copiar").textContent = "¡Copiado!";
+          } catch {
+            document.getElementById("codigo").select();
+            document.execCommand("copy");
+          }
+        });
+        if (state) {
+          // Guardamos la URL completa por si el script pide el state.
+          document.getElementById("codigo").dataset.url = location.href;
+        }
+      } else {
+        document.getElementById("estado").hidden = true;
+        document.getElementById("mal").hidden = false;
+        document.getElementById("mensaje").textContent =
+          "No hay código en la URL. Abre el enlace de autorización que imprimió el script.";
+      }
+    </script>
+  </body>
+</html>

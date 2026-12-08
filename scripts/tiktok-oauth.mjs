@@ -19,7 +19,7 @@
 import { createServer } from "node:http";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,12 +56,24 @@ if (!["http:", "https:"].includes(redirect.protocol)) {
 const isLocal = ["localhost", "127.0.0.1", "::1"].includes(redirect.hostname);
 
 const state = randomBytes(16).toString("hex");
+
+// Desktop (localhost) exige PKCE. Los redirect https (Web/Pages) no lo usan.
+const pkce = isLocal || has("--pkce");
+const codeVerifier = pkce ? randomBytes(32).toString("base64url") : "";
+const codeChallenge = pkce
+  ? createHash("sha256").update(codeVerifier).digest("base64url")
+  : "";
+
 const authUrl = new URL("https://www.tiktok.com/v2/auth/authorize/");
 authUrl.searchParams.set("client_key", clientKey);
 authUrl.searchParams.set("scope", scopes);
 authUrl.searchParams.set("response_type", "code");
 authUrl.searchParams.set("redirect_uri", redirectUri);
 authUrl.searchParams.set("state", state);
+if (pkce) {
+  authUrl.searchParams.set("code_challenge", codeChallenge);
+  authUrl.searchParams.set("code_challenge_method", "S256");
+}
 
 async function exchange(code) {
   const body = new URLSearchParams({
@@ -71,6 +83,7 @@ async function exchange(code) {
     grant_type: "authorization_code",
     redirect_uri: redirectUri,
   });
+  if (pkce) body.set("code_verifier", codeVerifier);
   const res = await fetch("https://open.tiktokapis.com/v2/oauth/token/", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
