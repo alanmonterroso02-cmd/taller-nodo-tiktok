@@ -95,8 +95,21 @@ la memoria de temas y el log sobrevivan entre corridas.
 1. Crea una app en <https://developers.tiktok.com/> con los productos
    **Content Posting API** y **Display API**.
 2. Añade el scope `video.publish` y `video.list`.
-3. Genera el token OAuth de la cuenta de Taller Nodo.
-4. Pega en `.env` (nunca lo subas al repo):
+3. Genera el token OAuth de la cuenta de Taller Nodo con el helper:
+
+   ```powershell
+   # El redirect debe coincidir EXACTAMENTE con el registrado en la app.
+   node scripts/tiktok-oauth.mjs --redirect http://localhost:3000/callback --write-env
+   # Si el redirect es https (no localhost), usa modo manual:
+   node scripts/tiktok-oauth.mjs --redirect https://tu-dominio.com/callback --manual --write-env
+   ```
+
+   El script imprime la URL de autorización, captura el `code` (callback local
+   o pegado a mano), lo cambia por tokens y guarda `.tiktok-tokens.json`.
+   Con `--write-env` también actualiza `TIKTOK_ACCESS_TOKEN`,
+   `TIKTOK_REFRESH_TOKEN` y `TIKTOK_OPEN_ID` en `.env`.
+
+4. Alternativa manual: pega en `.env` (nunca lo subas al repo):
 
 ```text
 TIKTOK_CLIENT_KEY=...
