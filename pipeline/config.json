@@ -17,7 +17,7 @@
   },
   "publicacion": {
     "modo": "schedule",
-    "privacidad": "PUBLIC_TO_EVERYONE",
+    "privacidad": "SELF_ONLY",
     "hashtagsBase": ["#TallerNodo", "#ESP32", "#Electronica"]
   },
   "temas": {

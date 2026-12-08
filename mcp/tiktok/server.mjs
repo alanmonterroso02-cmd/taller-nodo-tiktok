@@ -161,7 +161,9 @@ async function publishRun({ runDir, mode = "schedule", scheduledAt, privacyLevel
     caption: texto,
     mode,
     privacyLevel:
-      privacyLevel || (mode === "draft" ? "SELF_ONLY" : "PUBLIC_TO_EVERYONE"),
+      // Sin app auditada TikTok solo permite SELF_ONLY. Tras la aprobación
+      // se puede pasar PUBLIC_TO_EVERYONE explícitamente.
+      privacyLevel || "SELF_ONLY",
     scheduledAt: cuando,
     actualizadoEn: nowIso(),
     error: null,
