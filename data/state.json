@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-10T11:08:56.516Z",
+  "actualizadoEn": "2026-12-11T11:58:17.598Z",
   "temas": [
     {
       "fecha": "2026-12-08",
@@ -30,6 +30,16 @@
       "estado": "error-sin-voz",
       "url": null,
       "agregadoEn": "2026-12-10T11:08:56.516Z"
+    },
+    {
+      "fecha": "2026-12-11",
+      "tema": "Tu LED no enciende por la polaridad",
+      "angulo": "Error común: invertir patas del LED hace que no encienda aunque el circuito esté armado.",
+      "formato": "gancho > giro > explicacion > cierre",
+      "voz": null,
+      "estado": "error-sin-voz",
+      "url": null,
+      "agregadoEn": "2026-12-11T11:58:17.598Z"
     }
   ]
 }
