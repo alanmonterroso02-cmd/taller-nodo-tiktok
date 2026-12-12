@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-11T11:58:17.598Z",
+  "actualizadoEn": "2026-12-12T12:14:00.062Z",
   "temas": [
     {
       "fecha": "2026-12-08",
@@ -40,6 +40,16 @@
       "estado": "error-sin-voz",
       "url": null,
       "agregadoEn": "2026-12-11T11:58:17.598Z"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tema": "Tu cable USB puede ser el problema",
+      "angulo": "Muchos cables solo cargan y no transmiten datos, por eso la PC no detecta la placa.",
+      "formato": "gancho > giro > explicacion > cierre",
+      "voz": null,
+      "estado": "error-sin-voz",
+      "url": null,
+      "agregadoEn": "2026-12-12T12:14:00.062Z"
     }
   ]
 }

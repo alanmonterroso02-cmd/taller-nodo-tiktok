@@ -6,3 +6,4 @@
 | 2026-12-09 | Por qué tu ESP32 se reinicia solo | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni se publicó |
 | 2026-12-10 | Por qué tu botón lee basura | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni se publicó |
 | 2026-12-11 | Tu LED no enciende por la polaridad | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY; no se generó voz ni video (no se publica sin voz). |
+| 2026-12-12 | Tu cable USB puede ser el problema | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video (no se publica sin voz). |
