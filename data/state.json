@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-17T03:04:57.337Z",
+  "actualizadoEn": "2026-12-18T02:00:31.601Z",
   "temas": [
     {
       "fecha": "2026-12-08",
@@ -90,6 +90,16 @@
       "estado": "error-sin-voz",
       "url": null,
       "agregadoEn": "2026-12-17T03:04:57.337Z"
+    },
+    {
+      "fecha": "2026-12-17",
+      "tema": "Tu ESP32 no ve tu WiFi",
+      "angulo": "Error común: intentar conectar el ESP32 a una red 5 GHz; el chip solo funciona en 2.4 GHz y por eso nunca la encuentra.",
+      "formato": "gancho > giro > explicacion > cierre",
+      "voz": null,
+      "estado": "error-sin-voz",
+      "url": null,
+      "agregadoEn": "2026-12-18T02:00:31.601Z"
     }
   ]
 }
