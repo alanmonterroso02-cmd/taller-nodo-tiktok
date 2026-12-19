@@ -12,3 +12,4 @@
 | 2026-12-16 | El rebote del botón vuelve loco tu contador | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video (no se publica sin voz). |
 | 2026-12-16 | No alimentes un motor desde el pin | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video (no se publica sin voz). |
 | 2026-12-17 | Tu ESP32 no ve tu WiFi | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY disponible (vacía en entorno); no se generó voz ni video, no se publica |
+| 2026-12-18 | Tu pila de 9V no aguanta tu proyecto | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
