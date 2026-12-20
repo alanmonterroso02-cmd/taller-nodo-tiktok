@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-19T01:57:23.010Z",
+  "actualizadoEn": "2026-12-20T01:44:19.559Z",
   "temas": [
     {
       "fecha": "2026-12-08",
@@ -110,6 +110,16 @@
       "estado": "error-sin-voz",
       "url": null,
       "agregadoEn": "2026-12-19T01:57:23.010Z"
+    },
+    {
+      "fecha": "2026-12-19",
+      "tema": "Dos fuentes y ningún GND común",
+      "angulo": "Unir dos módulos sin compartir tierra deja la señal sin referencia y parece que nada funciona.",
+      "formato": "gancho > giro > explicacion > cierre",
+      "voz": null,
+      "estado": "error-sin-voz",
+      "url": null,
+      "agregadoEn": "2026-12-20T01:44:19.559Z"
     }
   ]
 }
