@@ -14,3 +14,4 @@
 | 2026-12-17 | Tu ESP32 no ve tu WiFi | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY disponible (vacía en entorno); no se generó voz ni video, no se publica |
 | 2026-12-18 | Tu pila de 9V no aguanta tu proyecto | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
 | 2026-12-19 | Dos fuentes y ningún GND común | - | error-sin-voz | - | Sin créditos/clave ELEVENLABS: no se generó voz; no se publica |
+| 2026-12-20 | Tu potenciómetro parece roto | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video |
