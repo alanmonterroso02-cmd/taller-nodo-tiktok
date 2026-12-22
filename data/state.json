@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-21T01:53:45.300Z",
+  "actualizadoEn": "2026-12-22T03:44:33.909Z",
   "temas": [
     {
       "fecha": "2026-12-08",
@@ -130,6 +130,16 @@
       "estado": "error-sin-voz",
       "url": null,
       "agregadoEn": "2026-12-21T01:53:45.299Z"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tema": "Tu LED RGB te confunde",
+      "angulo": "Muchos conectan el LED RGB como si fuera normal y no enciende porque confunden el pin común; identificarlo evita creer que está dañado.",
+      "formato": "gancho > giro > explicacion > cierre",
+      "voz": null,
+      "estado": "error-sin-voz",
+      "url": null,
+      "agregadoEn": "2026-12-22T03:44:33.909Z"
     }
   ]
 }
