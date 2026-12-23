@@ -16,3 +16,4 @@
 | 2026-12-19 | Dos fuentes y ningún GND común | - | error-sin-voz | - | Sin créditos/clave ELEVENLABS: no se generó voz; no se publica |
 | 2026-12-20 | Tu potenciómetro parece roto | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video |
 | 2026-12-21 | Tu LED RGB te confunde | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
+| 2026-12-22 | Condensador electrolítico al revés | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
