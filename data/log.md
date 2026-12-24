@@ -17,3 +17,4 @@
 | 2026-12-20 | Tu potenciómetro parece roto | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video |
 | 2026-12-21 | Tu LED RGB te confunde | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
 | 2026-12-22 | Condensador electrolítico al revés | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
+| 2026-12-23 | No alimentes el ESP32 por el pin de 3V3 | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video |
