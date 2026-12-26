@@ -19,3 +19,4 @@
 | 2026-12-22 | Condensador electrolítico al revés | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video |
 | 2026-12-23 | No alimentes el ESP32 por el pin de 3V3 | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en el entorno; no se generó voz ni video |
 | 2026-12-24 | Mides corriente mal y quemas el multímetro | - | error-sin-voz | - | Sin ELEVENLABS_API_KEY en entorno; no se generó voz ni video; no se publica |
+| 2026-12-25 | Por qué tu LED se quema sin resistencia | - | error-sin-voz | - | ELEVENLABS_API_KEY no disponible en entorno; no se generó voz ni video; no se publica |
